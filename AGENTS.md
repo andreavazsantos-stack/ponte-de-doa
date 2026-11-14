@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 
 - Donation/need matching and priority ordering live in `src/lib/rede-solidaria.ts` (pure functions, tested next to it); UI components only call them — keeps the business rules testable without rendering.
-- The first version stores data in page state only (no backend yet); needs are registered by partner institutions, never by individual families — protects family privacy as the project brief requires.
+- The first version stores data in page state only (no backend yet). People who need help register themselves but their data goes only to the partner institution they choose (with explicit consent) and is never shown to donors — the institution bridges donation and delivery to protect family privacy.

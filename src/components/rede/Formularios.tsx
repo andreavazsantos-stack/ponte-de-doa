@@ -204,8 +204,8 @@ export function FormNecessidade({ onNecessidade }: { onNecessidade?: (n: Necessi
         <ShieldCheck className="size-8 text-primary" />
         <h3 className="mt-4 text-2xl font-bold">Privacidade em primeiro lugar</h3>
         <p className="mt-3 text-muted-foreground">
-          Nesta primeira versão, as necessidades são cadastradas por instituições parceiras. Assim, os dados das famílias
-          atendidas ficam protegidos e a distribuição é mais organizada.
+          Os dados das pessoas atendidas chegam só à instituição escolhida por elas. Doadores veem apenas os itens
+          necessários, nunca nomes ou telefones.
         </p>
       </aside>
     </div>

@@ -72,3 +72,47 @@ export function pontosProximos(bairro: string | null, pontos: PontoApoio[] = PON
   if (!bairro) return pontos;
   return [...pontos].sort((a, b) => Number(b.bairro === bairro) - Number(a.bairro === bairro));
 }
+
+export type Instituicao = {
+  id: string;
+  nome: string;
+  bairro: string;
+  telefone: string;
+};
+
+/** Instituições parceiras que fazem a ponte: recebem a doação e entregam à pessoa atendida. */
+export const INSTITUICOES: Instituicao[] = [
+  { id: "i1", nome: "Casa Acolher", bairro: "Centro", telefone: "(11) 3000-1001" },
+  { id: "i2", nome: "Instituto Mãos Dadas", bairro: "Vila Nova", telefone: "(11) 3000-1002" },
+  { id: "i3", nome: "Lar Esperança", bairro: "Jardim das Flores", telefone: "(11) 3000-1003" },
+  { id: "i4", nome: "Projeto Aprender", bairro: "São José", telefone: "(11) 3000-1004" },
+];
+
+/** Instituições do bairro da pessoa aparecem primeiro. */
+export function instituicoesProximas(bairro: string | null, lista: Instituicao[] = INSTITUICOES) {
+  if (!bairro) return lista;
+  return [...lista].sort((a, b) => Number(b.bairro === bairro) - Number(a.bairro === bairro));
+}
+
+export type PedidoAjuda = {
+  nome: string;
+  telefone: string;
+  bairro: string;
+  pessoas: number;
+  itens: Categoria[];
+  instituicaoId: string;
+  consentimento: boolean;
+};
+
+/** Retorna o que falta para o pedido de ajuda poder ser enviado (lista vazia = pode enviar). */
+export function pendenciasPedido(p: PedidoAjuda): string[] {
+  const faltas: string[] = [];
+  if (!p.nome.trim()) faltas.push("Informe o nome.");
+  if (p.telefone.replace(/\D/g, "").length < 10) faltas.push("Informe um telefone com DDD.");
+  if (!p.bairro) faltas.push("Escolha o bairro.");
+  if (!Number.isInteger(p.pessoas) || p.pessoas < 1) faltas.push("Informe quantas pessoas moram na casa.");
+  if (p.itens.length === 0) faltas.push("Escolha pelo menos um tipo de item.");
+  if (!p.instituicaoId) faltas.push("Escolha a instituição que vai fazer a entrega.");
+  if (!p.consentimento) faltas.push("Autorize o envio dos seus dados para a instituição.");
+  return faltas;
+}
