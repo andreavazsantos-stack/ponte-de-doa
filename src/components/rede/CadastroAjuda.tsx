@@ -195,7 +195,8 @@ export function CadastroAjuda() {
           Instituição que vai fazer a entrega
         </legend>
         <p className="-mt-2 text-sm text-muted-foreground">
-          A instituição recebe a doação e leva até você. As mais perto do seu bairro aparecem primeiro.
+          A instituição é a ponte: ela recebe o material dos doadores e entrega às pessoas cadastradas nela. As mais
+          perto do seu bairro aparecem primeiro.
         </p>
         <div role="radiogroup" aria-label="Instituição" className="grid gap-3 sm:grid-cols-2">
           {instituicoes.map((i) => {

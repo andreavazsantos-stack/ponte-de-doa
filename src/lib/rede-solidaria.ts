@@ -36,18 +36,18 @@ export type PontoApoio = {
 };
 
 export const NECESSIDADES_INICIAIS: Necessidade[] = [
-  { id: "n1", instituicao: "Casa Acolher", bairro: "Centro", categoria: "alimentos", item: "Arroz, feijão e óleo", prioridade: "alta" },
-  { id: "n2", instituicao: "Instituto Mãos Dadas", bairro: "Vila Nova", categoria: "higiene", item: "Sabonete, pasta de dente e absorventes", prioridade: "alta" },
-  { id: "n3", instituicao: "Lar Esperança", bairro: "Jardim das Flores", categoria: "roupas", item: "Agasalhos infantis", prioridade: "media" },
-  { id: "n4", instituicao: "Projeto Aprender", bairro: "São José", categoria: "escolar", item: "Cadernos e lápis", prioridade: "media" },
-  { id: "n5", instituicao: "Casa Acolher", bairro: "Centro", categoria: "higiene", item: "Fraldas geriátricas", prioridade: "media" },
-  { id: "n6", instituicao: "Lar Esperança", bairro: "Jardim das Flores", categoria: "alimentos", item: "Leite em pó", prioridade: "baixa" },
+  { id: "n1", instituicao: "Casa Acolher", bairro: "Plano Piloto", categoria: "alimentos", item: "Arroz, feijão e óleo", prioridade: "alta" },
+  { id: "n2", instituicao: "Instituto Mãos Dadas", bairro: "Ceilândia", categoria: "higiene", item: "Sabonete, pasta de dente e absorventes", prioridade: "alta" },
+  { id: "n3", instituicao: "Lar Esperança", bairro: "Taguatinga", categoria: "roupas", item: "Agasalhos infantis", prioridade: "media" },
+  { id: "n4", instituicao: "Projeto Aprender", bairro: "Samambaia", categoria: "escolar", item: "Cadernos e lápis", prioridade: "media" },
+  { id: "n5", instituicao: "Casa Acolher", bairro: "Plano Piloto", categoria: "higiene", item: "Fraldas geriátricas", prioridade: "media" },
+  { id: "n6", instituicao: "Lar Esperança", bairro: "Taguatinga", categoria: "alimentos", item: "Leite em pó", prioridade: "baixa" },
 ];
 
 export const PONTOS_APOIO: PontoApoio[] = [
-  { id: "p1", nome: "Paróquia São Francisco", bairro: "Centro", endereco: "Rua das Acácias, 120 — Centro", horario: "Seg a sex, 9h às 17h", recebe: ["alimentos", "roupas", "higiene"] },
-  { id: "p2", nome: "Escola Municipal Paulo Freire", bairro: "São José", endereco: "Av. Brasil, 845 — São José", horario: "Seg a sex, 8h às 12h", recebe: ["escolar", "roupas"] },
-  { id: "p3", nome: "Associação de Moradores", bairro: "Vila Nova", endereco: "Rua do Sol, 33 — Vila Nova", horario: "Sáb, 9h às 13h", recebe: ["alimentos", "higiene", "outros"] },
+  { id: "p1", nome: "Paróquia São Francisco", bairro: "Plano Piloto", endereco: "EQS 104/105, Bloco C — Asa Sul, Plano Piloto", horario: "Seg a sex, 9h às 17h", recebe: ["alimentos", "roupas", "higiene"] },
+  { id: "p2", nome: "Escola Classe Paulo Freire", bairro: "Samambaia", endereco: "QS 312, Conjunto 5 — Samambaia Sul", horario: "Seg a sex, 8h às 12h", recebe: ["escolar", "roupas"] },
+  { id: "p3", nome: "Associação de Moradores", bairro: "Ceilândia", endereco: "QNN 18, Conjunto B — Ceilândia Norte", horario: "Sáb, 9h às 13h", recebe: ["alimentos", "higiene", "outros"] },
 ];
 
 /** Ordena necessidades: prioridade alta primeiro. */
@@ -65,7 +65,17 @@ export function pontosParaCategoria(categoria: Categoria, pontos: PontoApoio[] =
   return pontos.filter((p) => p.recebe.includes(categoria));
 }
 
-export const BAIRROS = ["Centro", "Vila Nova", "São José", "Jardim das Flores"];
+/** Regiões administrativas do Distrito Federal atendidas pela rede. */
+export const BAIRROS = [
+  "Plano Piloto",
+  "Ceilândia",
+  "Taguatinga",
+  "Samambaia",
+  "Gama",
+  "Recanto das Emas",
+  "Sobradinho",
+  "Planaltina",
+];
 
 /** Pontos de apoio do bairro escolhido aparecem primeiro; os demais vêm depois. */
 export function pontosProximos(bairro: string | null, pontos: PontoApoio[] = PONTOS_APOIO) {
@@ -80,12 +90,14 @@ export type Instituicao = {
   telefone: string;
 };
 
-/** Instituições parceiras que fazem a ponte: recebem a doação e entregam à pessoa atendida. */
+/** Instituições parceiras que fazem a ponte: recebem a doação e entregam às pessoas cadastradas nelas. */
 export const INSTITUICOES: Instituicao[] = [
-  { id: "i1", nome: "Casa Acolher", bairro: "Centro", telefone: "(11) 3000-1001" },
-  { id: "i2", nome: "Instituto Mãos Dadas", bairro: "Vila Nova", telefone: "(11) 3000-1002" },
-  { id: "i3", nome: "Lar Esperança", bairro: "Jardim das Flores", telefone: "(11) 3000-1003" },
-  { id: "i4", nome: "Projeto Aprender", bairro: "São José", telefone: "(11) 3000-1004" },
+  { id: "i1", nome: "Casa Acolher", bairro: "Plano Piloto", telefone: "(61) 3000-1001" },
+  { id: "i2", nome: "Instituto Mãos Dadas", bairro: "Ceilândia", telefone: "(61) 3000-1002" },
+  { id: "i3", nome: "Lar Esperança", bairro: "Taguatinga", telefone: "(61) 3000-1003" },
+  { id: "i4", nome: "Projeto Aprender", bairro: "Samambaia", telefone: "(61) 3000-1004" },
+  { id: "i5", nome: "Gama Solidária", bairro: "Gama", telefone: "(61) 3000-1005" },
+  { id: "i6", nome: "Semente do Amanhã", bairro: "Planaltina", telefone: "(61) 3000-1006" },
 ];
 
 /** Instituições do bairro da pessoa aparecem primeiro. */

@@ -21,14 +21,14 @@ describe("Rede Solidária", () => {
   });
 
   it("mostra primeiro o ponto de apoio do bairro escolhido", () => {
-    expect(pontosProximos("Vila Nova")[0]?.id).toBe("p3");
+    expect(pontosProximos("Ceilândia")[0]?.id).toBe("p3");
   });
 });
 
 const pedidoOk: PedidoAjuda = {
   nome: "Maria Silva",
   telefone: "(11) 98888-7777",
-  bairro: "Centro",
+  bairro: "Plano Piloto",
   pessoas: 4,
   itens: ["alimentos"],
   instituicaoId: "i1",
@@ -37,7 +37,7 @@ const pedidoOk: PedidoAjuda = {
 
 describe("Pedido de ajuda", () => {
   it("sugere primeiro a instituição do bairro da pessoa", () => {
-    expect(instituicoesProximas("São José")[0]?.nome).toBe("Projeto Aprender");
+    expect(instituicoesProximas("Samambaia")[0]?.nome).toBe("Projeto Aprender");
   });
 
   it("aceita um pedido completo", () => {
