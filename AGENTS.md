@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Donation/need matching and priority ordering live in `src/lib/rede-solidaria.ts` (pure functions, tested next to it); UI components only call them — keeps the business rules testable without rendering.
+- The first version stores data in page state only (no backend yet); needs are registered by partner institutions, never by individual families — protects family privacy as the project brief requires.
