@@ -1,0 +1,100 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Clock, MapPin } from "lucide-react";
+
+import { PageIntro, PageShell } from "@/components/rede/PageShell";
+import { BAIRROS, CATEGORIAS, pontosProximos } from "@/lib/rede-solidaria";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/instituicoes")({
+  head: () => ({
+    meta: [
+      { title: "Instituição mais próxima — Rede Solidária Inteligente" },
+      { name: "description", content: "Encontre o ponto de apoio mais perto de você para entregar ou receber doações." },
+      { property: "og:title", content: "Instituição mais próxima — Rede Solidária Inteligente" },
+      { property: "og:description", content: "Pontos de apoio para entregar e receber doações." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: InstituicoesPage,
+});
+
+function InstituicoesPage() {
+  const [bairro, setBairro] = useState<string | null>(null);
+  const pontos = pontosProximos(bairro);
+
+  return (
+    <PageShell>
+      <section className="mx-auto max-w-6xl px-5 py-12">
+        <PageIntro
+          etiqueta="Instituição mais próxima"
+          titulo="Onde entregar e receber doações"
+          texto="Escolha seu bairro para ver primeiro os pontos de apoio mais perto de você."
+        />
+
+        <div className="mt-8 flex flex-wrap gap-2" role="radiogroup" aria-label="Seu bairro">
+          {BAIRROS.map((b) => (
+            <button
+              key={b}
+              type="button"
+              role="radio"
+              aria-checked={bairro === b}
+              onClick={() => setBairro(bairro === b ? null : b)}
+              className={cn(
+                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                bairro === b ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:bg-secondary",
+              )}
+            >
+              {b}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {pontos.map((p) => {
+            const perto = bairro !== null && p.bairro === bairro;
+            return (
+              <article
+                key={p.id}
+                className={cn(
+                  "rounded-3xl border bg-card p-6",
+                  perto ? "border-primary shadow-soft" : "border-border",
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <MapPin className="size-6 text-primary" />
+                  {perto && (
+                    <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">
+                      No seu bairro
+                    </span>
+                  )}
+                </div>
+                <h2 className="mt-4 text-xl font-bold">{p.nome}</h2>
+                <p className="mt-2 text-sm text-muted-foreground">{p.endereco}</p>
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <Clock className="size-4" /> {p.horario}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {p.recebe.map((r) => {
+                    const c = CATEGORIAS.find((x) => x.id === r)!;
+                    return (
+                      <span key={r} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium">
+                        {c.emoji} {c.label}
+                      </span>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        {bairro && !pontos.some((p) => p.bairro === bairro) && (
+          <p className="mt-6 text-sm text-muted-foreground">
+            Ainda não há ponto de apoio em {bairro}. Estes são os mais próximos da rede.
+          </p>
+        )}
+      </section>
+    </PageShell>
+  );
+}

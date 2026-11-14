@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DoarRouteImport } from './routes/doar'
+import { Route as InstituicoesRouteImport } from './routes/instituicoes'
+import { Route as ReceberRouteImport } from './routes/receber'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DoarRoute = DoarRouteImport.update({
+  id: '/doar',
+  path: '/doar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstituicoesRoute = InstituicoesRouteImport.update({
+  id: '/instituicoes',
+  path: '/instituicoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceberRoute = ReceberRouteImport.update({
+  id: '/receber',
+  path: '/receber',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/doar': typeof DoarRoute
+  '/instituicoes': typeof InstituicoesRoute
+  '/receber': typeof ReceberRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/doar': typeof DoarRoute
+  '/instituicoes': typeof InstituicoesRoute
+  '/receber': typeof ReceberRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/doar': typeof DoarRoute
+  '/instituicoes': typeof InstituicoesRoute
+  '/receber': typeof ReceberRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/doar' | '/instituicoes' | '/receber'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/doar' | '/instituicoes' | '/receber'
+  id: '__root__' | '/' | '/doar' | '/instituicoes' | '/receber'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DoarRoute: typeof DoarRoute
+  InstituicoesRoute: typeof InstituicoesRoute
+  ReceberRoute: typeof ReceberRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/doar': {
+      id: '/doar'
+      path: '/doar'
+      fullPath: '/doar'
+      preLoaderRoute: typeof DoarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instituicoes': {
+      id: '/instituicoes'
+      path: '/instituicoes'
+      fullPath: '/instituicoes'
+      preLoaderRoute: typeof InstituicoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receber': {
+      id: '/receber'
+      path: '/receber'
+      fullPath: '/receber'
+      preLoaderRoute: typeof ReceberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DoarRoute: DoarRoute,
+  InstituicoesRoute: InstituicoesRoute,
+  ReceberRoute: ReceberRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

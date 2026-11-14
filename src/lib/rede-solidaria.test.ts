@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NECESSIDADES_INICIAIS, conectarDoacao, ordenarPorPrioridade, pontosParaCategoria } from "./rede-solidaria";
+import { NECESSIDADES_INICIAIS, conectarDoacao, ordenarPorPrioridade, pontosParaCategoria, pontosProximos } from "./rede-solidaria";
 
 describe("Rede Solidária", () => {
   it("conecta uma doação apenas às necessidades da mesma categoria", () => {
@@ -14,5 +14,9 @@ describe("Rede Solidária", () => {
 
   it("indica só os pontos de apoio que recebem o tipo de item", () => {
     expect(pontosParaCategoria("escolar").map((p) => p.id)).toEqual(["p2"]);
+  });
+
+  it("mostra primeiro o ponto de apoio do bairro escolhido", () => {
+    expect(pontosProximos("Vila Nova")[0]?.id).toBe("p3");
   });
 });

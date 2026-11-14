@@ -1,12 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { HandHeart, HeartHandshake, Home, MapPin, ShieldCheck, Users } from "lucide-react";
+import { HeartHandshake, MapPin, ShieldCheck, Users } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CategoriaChips } from "./CategoriaChips";
 import { PrioridadeBadge } from "./PrioridadeBadge";
 import {
@@ -19,66 +18,7 @@ import {
 } from "@/lib/rede-solidaria";
 import { cn } from "@/lib/utils";
 
-type Props = {
-  aba: string;
-  onAba: (a: string) => void;
-  necessidades: Necessidade[];
-  onDoacao: () => void;
-  onNecessidade: (n: Necessidade) => void;
-  onVoluntario: () => void;
-};
-
-export function AcaoPrincipal({ aba, onAba, necessidades, onDoacao, onNecessidade, onVoluntario }: Props) {
-  return (
-    <section id="conectar" className="scroll-mt-20 py-20">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Conecte sua ajuda</p>
-          <h2 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">Como você quer participar?</h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Escolha um caminho. A rede aproxima o que você oferece das necessidades reais da comunidade.
-          </p>
-        </div>
-
-        <Tabs value={aba} onValueChange={onAba} className="mt-10">
-          <TabsList className="grid h-auto w-full grid-cols-1 gap-2 bg-transparent p-0 sm:grid-cols-3">
-            {[
-              { v: "doar", icon: HandHeart, t: "Quero doar", d: "Ofereça alimentos, roupas e mais" },
-              { v: "ajuda", icon: Home, t: "Preciso de ajuda", d: "Para instituições parceiras" },
-              { v: "voluntario", icon: Users, t: "Quero ser voluntário", d: "Ajude a organizar e distribuir" },
-            ].map(({ v, icon: Icon, t, d }) => (
-              <TabsTrigger
-                key={v}
-                value={v}
-                className="h-auto justify-start gap-3 rounded-2xl border border-border bg-card px-5 py-4 text-left data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-soft"
-              >
-                <Icon className="size-6 shrink-0" />
-                <span className="flex flex-col">
-                  <span className="text-base font-semibold">{t}</span>
-                  <span className="text-xs font-normal opacity-80">{d}</span>
-                </span>
-              </TabsTrigger>
-            ))}
-          </TabsList>
-
-          <div className="mt-6 rounded-3xl border border-border bg-card p-6 shadow-soft md:p-10">
-            <TabsContent value="doar" className="mt-0">
-              <FormDoar necessidades={necessidades} onDoacao={onDoacao} />
-            </TabsContent>
-            <TabsContent value="ajuda" className="mt-0">
-              <FormNecessidade onNecessidade={onNecessidade} />
-            </TabsContent>
-            <TabsContent value="voluntario" className="mt-0">
-              <FormVoluntario onVoluntario={onVoluntario} />
-            </TabsContent>
-          </div>
-        </Tabs>
-      </div>
-    </section>
-  );
-}
-
-function FormDoar({ necessidades, onDoacao }: { necessidades: Necessidade[]; onDoacao: () => void }) {
+export function FormDoar({ necessidades, onDoacao }: { necessidades: Necessidade[]; onDoacao?: () => void }) {
   const [categoria, setCategoria] = useState<Categoria | null>(null);
   const [descricao, setDescricao] = useState("");
   const [nome, setNome] = useState("");
@@ -92,7 +32,7 @@ function FormDoar({ necessidades, onDoacao }: { necessidades: Necessidade[]; onD
       return;
     }
     setResultado(categoria);
-    onDoacao();
+    onDoacao?.();
     toast.success("Doação registrada! Veja abaixo para onde ela pode ir.");
   }
 
@@ -187,7 +127,7 @@ function FormDoar({ necessidades, onDoacao }: { necessidades: Necessidade[]; onD
   );
 }
 
-function FormNecessidade({ onNecessidade }: { onNecessidade: (n: Necessidade) => void }) {
+export function FormNecessidade({ onNecessidade }: { onNecessidade?: (n: Necessidade) => void }) {
   const [instituicao, setInstituicao] = useState("");
   const [bairro, setBairro] = useState("");
   const [categoria, setCategoria] = useState<Categoria | null>(null);
@@ -200,7 +140,7 @@ function FormNecessidade({ onNecessidade }: { onNecessidade: (n: Necessidade) =>
       toast.error("Escolha o tipo de item necessário.");
       return;
     }
-    onNecessidade({
+    onNecessidade?.({
       id: crypto.randomUUID(),
       instituicao: instituicao.trim(),
       bairro: bairro.trim(),
@@ -272,7 +212,7 @@ function FormNecessidade({ onNecessidade }: { onNecessidade: (n: Necessidade) =>
   );
 }
 
-function FormVoluntario({ onVoluntario }: { onVoluntario: () => void }) {
+export function FormVoluntario({ onVoluntario }: { onVoluntario?: () => void }) {
   const opcoes = ["Organização", "Distribuição", "Transporte", "Divulgação"];
   const [nome, setNome] = useState("");
   const [contato, setContato] = useState("");
@@ -285,7 +225,7 @@ function FormVoluntario({ onVoluntario }: { onVoluntario: () => void }) {
       toast.error("Escolha pelo menos uma forma de ajudar.");
       return;
     }
-    onVoluntario();
+    onVoluntario?.();
     setEnviado(true);
     toast.success("Obrigado! Entraremos em contato.");
   }

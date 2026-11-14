@@ -29,6 +29,7 @@ export type Necessidade = {
 export type PontoApoio = {
   id: string;
   nome: string;
+  bairro: string;
   endereco: string;
   horario: string;
   recebe: Categoria[];
@@ -44,9 +45,9 @@ export const NECESSIDADES_INICIAIS: Necessidade[] = [
 ];
 
 export const PONTOS_APOIO: PontoApoio[] = [
-  { id: "p1", nome: "Paróquia São Francisco", endereco: "Rua das Acácias, 120 — Centro", horario: "Seg a sex, 9h às 17h", recebe: ["alimentos", "roupas", "higiene"] },
-  { id: "p2", nome: "Escola Municipal Paulo Freire", endereco: "Av. Brasil, 845 — São José", horario: "Seg a sex, 8h às 12h", recebe: ["escolar", "roupas"] },
-  { id: "p3", nome: "Associação de Moradores", endereco: "Rua do Sol, 33 — Vila Nova", horario: "Sáb, 9h às 13h", recebe: ["alimentos", "higiene", "outros"] },
+  { id: "p1", nome: "Paróquia São Francisco", bairro: "Centro", endereco: "Rua das Acácias, 120 — Centro", horario: "Seg a sex, 9h às 17h", recebe: ["alimentos", "roupas", "higiene"] },
+  { id: "p2", nome: "Escola Municipal Paulo Freire", bairro: "São José", endereco: "Av. Brasil, 845 — São José", horario: "Seg a sex, 8h às 12h", recebe: ["escolar", "roupas"] },
+  { id: "p3", nome: "Associação de Moradores", bairro: "Vila Nova", endereco: "Rua do Sol, 33 — Vila Nova", horario: "Sáb, 9h às 13h", recebe: ["alimentos", "higiene", "outros"] },
 ];
 
 /** Ordena necessidades: prioridade alta primeiro. */
@@ -62,4 +63,12 @@ export function conectarDoacao(categoria: Categoria, necessidades: Necessidade[]
 /** Pontos de apoio que recebem a categoria informada. */
 export function pontosParaCategoria(categoria: Categoria, pontos: PontoApoio[] = PONTOS_APOIO) {
   return pontos.filter((p) => p.recebe.includes(categoria));
+}
+
+export const BAIRROS = ["Centro", "Vila Nova", "São José", "Jardim das Flores"];
+
+/** Pontos de apoio do bairro escolhido aparecem primeiro; os demais vêm depois. */
+export function pontosProximos(bairro: string | null, pontos: PontoApoio[] = PONTOS_APOIO) {
+  if (!bairro) return pontos;
+  return [...pontos].sort((a, b) => Number(b.bairro === bairro) - Number(a.bairro === bairro));
 }

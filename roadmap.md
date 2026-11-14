@@ -1,5 +1,5 @@
 # Roadmap
 
-- [x] Tela principal da Rede Solidária Inteligente (apresentação clara + ação principal "conectar ajuda")
-- [x] Áreas: Quero doar, Preciso de ajuda (instituições), Quero ser voluntário
-- [x] Painel de necessidades com prioridade, pontos de apoio e impacto
+- [x] Parte 1: tela inicial com apresentação e 3 botões (Quero doar, Preciso receber ajuda, Instituição mais próxima)
+- [x] Páginas de destino dos 3 botões (versão simples)
+- [ ] Próximas partes: definidas pela Andrea (ex.: painel de necessidades, voluntários, impacto, salvar dados)
