@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Clock, MapPin } from "lucide-react";
 
 import { PageIntro, PageShell } from "@/components/rede/PageShell";
-import { BAIRROS, CATEGORIAS, pontosProximos } from "@/lib/rede-solidaria";
+import { FormVoluntario } from "@/components/rede/Formularios";
+import { BAIRROS, CATEGORIAS, instituicoesProximas, pontosProximos } from "@/lib/rede-solidaria";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/instituicoes")({
@@ -94,6 +95,19 @@ function InstituicoesPage() {
             Ainda não há ponto de apoio em {bairro}. Estes são os mais próximos da rede.
           </p>
         )}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-16">
+        <div className="rounded-3xl border border-border bg-card p-6 md:p-10">
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Voluntariado</p>
+          <h2 className="mt-2 font-display text-3xl font-bold">Quero ser voluntário em uma instituição</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            As instituições precisam de gente para separar, organizar e entregar as doações. Escolha onde quer ajudar.
+          </p>
+          <div className="mt-8">
+            <FormVoluntario instituicoes={instituicoesProximas(bairro)} />
+          </div>
+        </div>
       </section>
     </PageShell>
   );

@@ -212,7 +212,14 @@ export function FormNecessidade({ onNecessidade }: { onNecessidade?: (n: Necessi
   );
 }
 
-export function FormVoluntario({ onVoluntario }: { onVoluntario?: () => void }) {
+export function FormVoluntario({
+  onVoluntario,
+  instituicoes,
+}: {
+  onVoluntario?: () => void;
+  instituicoes?: { id: string; nome: string; bairro: string }[];
+}) {
+  const [instituicaoId, setInstituicaoId] = useState<string | null>(null);
   const opcoes = ["Organização", "Distribuição", "Transporte", "Divulgação"];
   const [nome, setNome] = useState("");
   const [contato, setContato] = useState("");
@@ -223,6 +230,10 @@ export function FormVoluntario({ onVoluntario }: { onVoluntario?: () => void }) 
     e.preventDefault();
     if (escolhas.length === 0) {
       toast.error("Escolha pelo menos uma forma de ajudar.");
+      return;
+    }
+    if (instituicoes && !instituicaoId) {
+      toast.error("Escolha a instituição onde quer ser voluntário.");
       return;
     }
     onVoluntario?.();
@@ -265,6 +276,29 @@ export function FormVoluntario({ onVoluntario }: { onVoluntario?: () => void }) 
             })}
           </div>
         </div>
+        {instituicoes && (
+          <div className="space-y-3">
+            <Label className="text-base font-semibold">Em qual instituição?</Label>
+            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Instituição para voluntariado">
+              {instituicoes.map((i) => (
+                <button
+                  key={i.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={instituicaoId === i.id}
+                  onClick={() => setInstituicaoId(i.id)}
+                  className={cn(
+                    "rounded-2xl border px-4 py-3 text-left text-sm transition-colors",
+                    instituicaoId === i.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:bg-secondary",
+                  )}
+                >
+                  <span className="block font-semibold">{i.nome}</span>
+                  <span className="block opacity-80">{i.bairro}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <Button type="submit" size="lg" className="rounded-full text-base">
           Quero ser voluntário
         </Button>
@@ -276,7 +310,7 @@ export function FormVoluntario({ onVoluntario }: { onVoluntario?: () => void }) 
         </h3>
         <p className="mt-3 text-muted-foreground">
           {enviado
-            ? "Seu cadastro foi recebido. Uma instituição parceira vai chamar você para a próxima ação."
+            ? `Seu cadastro foi recebido. ${instituicoes?.find((i) => i.id === instituicaoId)?.nome ?? "Uma instituição parceira"} vai chamar você para a próxima ação.`
             : "Voluntários ajudam a separar, organizar e levar as doações até quem precisa."}
         </p>
       </aside>
