@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DoarRouteImport } from './routes/doar'
 import { Route as InstituicoesRouteImport } from './routes/instituicoes'
 import { Route as ReceberRouteImport } from './routes/receber'
+import { Route as SegurancaRouteImport } from './routes/seguranca'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const ReceberRoute = ReceberRouteImport.update({
   path: '/receber',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SegurancaRoute = SegurancaRouteImport.update({
+  id: '/seguranca',
+  path: '/seguranca',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/doar': typeof DoarRoute
   '/instituicoes': typeof InstituicoesRoute
   '/receber': typeof ReceberRoute
+  '/seguranca': typeof SegurancaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/doar': typeof DoarRoute
   '/instituicoes': typeof InstituicoesRoute
   '/receber': typeof ReceberRoute
+  '/seguranca': typeof SegurancaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/doar': typeof DoarRoute
   '/instituicoes': typeof InstituicoesRoute
   '/receber': typeof ReceberRoute
+  '/seguranca': typeof SegurancaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/doar' | '/instituicoes' | '/receber'
+  fullPaths: '/' | '/doar' | '/instituicoes' | '/receber' | '/seguranca'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/doar' | '/instituicoes' | '/receber'
-  id: '__root__' | '/' | '/doar' | '/instituicoes' | '/receber'
+  to: '/' | '/doar' | '/instituicoes' | '/receber' | '/seguranca'
+  id: '__root__' | '/' | '/doar' | '/instituicoes' | '/receber' | '/seguranca'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +76,7 @@ export interface RootRouteChildren {
   DoarRoute: typeof DoarRoute
   InstituicoesRoute: typeof InstituicoesRoute
   ReceberRoute: typeof ReceberRoute
+  SegurancaRoute: typeof SegurancaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReceberRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/seguranca': {
+      id: '/seguranca'
+      path: '/seguranca'
+      fullPath: '/seguranca'
+      preLoaderRoute: typeof SegurancaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   DoarRoute: DoarRoute,
   InstituicoesRoute: InstituicoesRoute,
   ReceberRoute: ReceberRoute,
+  SegurancaRoute: SegurancaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

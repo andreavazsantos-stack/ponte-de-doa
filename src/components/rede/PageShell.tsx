@@ -29,6 +29,11 @@ export function PageShell({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
       <footer className="py-8 text-center text-sm text-muted-foreground">
         💜 Rede Solidária Inteligente — tecnologia e ação comunitária
+        <div className="mt-2">
+          <Link to="/seguranca" className="underline hover:text-foreground">
+            Segurança e privacidade
+          </Link>
+        </div>
       </footer>
     </div>
   );
