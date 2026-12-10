@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, HandHeart, HeartHandshake, MapPin } from "lucide-react";
 
 import heroImg from "@/assets/hero-doacao.jpg";
+import { Historia } from "@/components/rede/Historia";
 import { PageShell } from "@/components/rede/PageShell";
 
 export const Route = createFileRoute("/")({
@@ -97,6 +98,8 @@ function Index() {
           ))}
         </div>
       </section>
+
+      <Historia />
     </PageShell>
   );
 }

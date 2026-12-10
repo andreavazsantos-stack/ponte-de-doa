@@ -4,4 +4,5 @@
 - [x] Páginas de destino dos 3 botões (versão simples)
 - [x] Cadastro de quem precisa receber ajuda + escolha da instituição que faz a entrega
 - [x] Bairros e instituições do Distrito Federal (instituição como ponte entre doador e pessoa cadastrada)
+- [x] Historinha na tela inicial: origem no trabalho voluntário de domingo + caminho da doação (nada vira bazar de venda)
 - [ ] Próximas partes: definidas pela Andrea (ex.: painel de necessidades, voluntários, impacto, salvar dados)
