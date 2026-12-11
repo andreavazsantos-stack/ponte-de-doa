@@ -56,3 +56,14 @@ describe("Pedido de ajuda", () => {
     ]);
   });
 });
+
+import { campanhasProximas, progressoCampanha, CAMPANHAS_INICIAIS } from "./rede-solidaria";
+describe("campanhas", () => {
+  it("mostra primeiro campanhas do bairro", () => {
+    expect(campanhasProximas("Ceilândia", CAMPANHAS_INICIAIS)[0]?.id).toBe("c2");
+  });
+  it("calcula progresso sem passar de 100", () => {
+    expect(progressoCampanha({ ...CAMPANHAS_INICIAIS[0]!, meta: 50, arrecadado: 25 })).toBe(50);
+    expect(progressoCampanha({ ...CAMPANHAS_INICIAIS[0]!, meta: 10, arrecadado: 30 })).toBe(100);
+  });
+});

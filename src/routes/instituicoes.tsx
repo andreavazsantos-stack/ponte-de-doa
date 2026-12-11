@@ -4,6 +4,7 @@ import { Clock, MapPin } from "lucide-react";
 
 import { PageIntro, PageShell } from "@/components/rede/PageShell";
 import { FormVoluntario } from "@/components/rede/Formularios";
+import { Campanhas } from "@/components/rede/Campanhas";
 import { BAIRROS, CATEGORIAS, instituicoesProximas, pontosProximos } from "@/lib/rede-solidaria";
 import { cn } from "@/lib/utils";
 
@@ -95,6 +96,18 @@ function InstituicoesPage() {
             Ainda não há ponto de apoio em {bairro}. Estes são os mais próximos da rede.
           </p>
         )}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-12">
+        <div className="rounded-3xl border border-border bg-card p-6 md:p-10">
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Campanhas</p>
+          <h2 className="mt-2 font-display text-3xl font-bold">Campanhas das instituições</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            A instituição mais próxima cadastrada no portal faz a ponte: abre uma campanha, recebe as doações e entrega às
+            famílias cadastradas nela.
+          </p>
+          <div className="mt-8"><Campanhas bairro={bairro} /></div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-16">

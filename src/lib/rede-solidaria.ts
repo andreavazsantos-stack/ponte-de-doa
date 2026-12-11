@@ -128,3 +128,31 @@ export function pendenciasPedido(p: PedidoAjuda): string[] {
   if (!p.consentimento) faltas.push("Autorize o envio dos seus dados para a instituição.");
   return faltas;
 }
+
+export type Campanha = {
+  id: string;
+  instituicaoId: string;
+  titulo: string;
+  categoria: Categoria;
+  descricao: string;
+  meta: number;
+  arrecadado: number;
+};
+
+export const CAMPANHAS_INICIAIS: Campanha[] = [
+  { id: "c1", instituicaoId: "i4", titulo: "Volta às aulas", categoria: "escolar", descricao: "Cadernos, lápis e mochilas para crianças das famílias cadastradas.", meta: 50, arrecadado: 18 },
+  { id: "c2", instituicaoId: "i2", titulo: "Higiene para todos", categoria: "higiene", descricao: "Kits com sabonete, pasta de dente e absorventes.", meta: 80, arrecadado: 52 },
+];
+
+/** Campanhas de instituições do bairro escolhido aparecem primeiro. */
+export function campanhasProximas(bairro: string | null, campanhas: Campanha[], lista: Instituicao[] = INSTITUICOES) {
+  if (!bairro) return campanhas;
+  const doBairro = (c: Campanha) => Number(lista.find((i) => i.id === c.instituicaoId)?.bairro === bairro);
+  return [...campanhas].sort((a, b) => doBairro(b) - doBairro(a));
+}
+
+/** Percentual da meta já arrecadado (0 a 100). */
+export function progressoCampanha(c: Campanha): number {
+  if (c.meta <= 0) return 0;
+  return Math.min(100, Math.round((c.arrecadado / c.meta) * 100));
+}
