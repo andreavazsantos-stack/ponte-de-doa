@@ -63,7 +63,9 @@ describe("campanhas", () => {
     expect(campanhasProximas("Ceilândia", CAMPANHAS_INICIAIS)[0]?.id).toBe("c2");
   });
   it("calcula progresso sem passar de 100", () => {
-    expect(progressoCampanha({ ...CAMPANHAS_INICIAIS[0]!, meta: 50, arrecadado: 25 })).toBe(50);
-    expect(progressoCampanha({ ...CAMPANHAS_INICIAIS[0]!, meta: 10, arrecadado: 30 })).toBe(100);
+    const primeira = CAMPANHAS_INICIAIS[0];
+    if (!primeira) throw new Error("Campanha de exemplo ausente");
+    expect(progressoCampanha({ ...primeira, meta: 50, arrecadado: 25 })).toBe(50);
+    expect(progressoCampanha({ ...primeira, meta: 10, arrecadado: 30 })).toBe(100);
   });
 });

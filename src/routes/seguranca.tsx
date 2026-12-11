@@ -11,6 +11,8 @@ export const Route = createFileRoute("/seguranca")({
       { name: "description", content: "Como a Rede Solidária Inteligente cuida dos dados de quem doa, de quem recebe e das instituições." },
       { property: "og:title", content: "Segurança e privacidade — Rede Solidária Inteligente" },
       { property: "og:description", content: "Política de privacidade e direitos previstos na LGPD." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SegurancaPage,
@@ -89,7 +91,7 @@ function SegurancaPage() {
             <h3>Instituições parceiras</h3>
             <ul>
               <li>Nome da instituição</li><li>Bairro e endereço do ponto de apoio</li><li>Itens necessários e prioridade</li>
-              <li>Telefone e horário de atendimento</li><li>[Dados da pessoa responsável pela conta da instituição, quando houver login]</li>
+              <li>Telefone e horário de atendimento</li><li>Nome do responsável, telefone, bairro e email de acesso da instituição</li>
             </ul>
             <h3>Estatísticas de visita e cookies</h3>
             <p>Contamos estatísticas básicas de visita para todos os visitantes: páginas visitadas, de onde vieram, país, navegador, sistema operacional e tipo de aparelho, tempo na página, velocidade das páginas e erros. Também registramos os cliques em botões e links, a menos que seu navegador envie um sinal de Global Privacy Control (pedido para não ser rastreado). Essa contagem não usa cookies, não guarda nada no seu aparelho, não guarda endereços IP e não identifica você. Os dados detalhados ficam guardados por 90 dias e os resumos diários por um ano.</p>
@@ -115,7 +117,7 @@ function SegurancaPage() {
               <li><strong>Dados de quem precisa de ajuda:</strong> somente com a instituição parceira escolhida pela própria pessoa. <strong>Doadores e visitantes do site nunca veem nome, telefone ou outros dados pessoais dessa pessoa.</strong></li>
               <li><strong>Dados de voluntários:</strong> somente com a instituição escolhida.</li>
               <li><strong>Dados de doadores:</strong> [somente com a instituição que receberá a doação, se necessário].</li>
-              <li><strong>Fornecedores de tecnologia:</strong> os dados ficam armazenados em serviço de hospedagem e banco de dados contratado pela plataforma ([nome do provedor]), que atua como operador.</li>
+              <li><strong>Fornecedores de tecnologia:</strong> os dados ficam armazenados em serviço de hospedagem e banco de dados contratado pela plataforma (Lovable Cloud), que atua como operador.</li>
               <li><strong>Autoridades:</strong> quando exigido por lei ou ordem judicial.</li>
             </ul>
             <p>Cada instituição parceira se compromete a usar os dados apenas para organizar a entrega ou o voluntariado e a não repassá-los a terceiros.</p>
@@ -139,8 +141,8 @@ function SegurancaPage() {
           <Secao n={6} titulo="Como protegemos os dados">
             <ul>
               <li>Conexão criptografada (HTTPS) em todo o site.</li>
-              <li>Banco de dados com regras de acesso: cada instituição vê apenas os cadastros que a escolheram.</li>
-              <li>Acesso aos dados pessoais somente com login da instituição.</li>
+              <li>O cadastro institucional é privado: cada conta acessa apenas seu próprio perfil e publica suas próprias campanhas. Nome da instituição, bairro e informações da campanha são públicos; telefone, responsável e email não aparecem nas campanhas.</li>
+              <li>O acesso institucional exige login. Nesta etapa, apenas perfis institucionais e campanhas ficam salvos; pedidos de ajuda, doações e interesses de voluntários ainda não são armazenados nem enviados.</li>
               <li>Coleta mínima: não pedimos CPF, RG nem endereço completo de quem precisa de ajuda.</li>
               <li>[Verificações periódicas de segurança e plano de resposta a incidentes.]</li>
             </ul>

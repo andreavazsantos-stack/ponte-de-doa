@@ -10,14 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DoarRouteImport } from './routes/doar'
 import { Route as InstituicoesRouteImport } from './routes/instituicoes'
 import { Route as ReceberRouteImport } from './routes/receber'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SegurancaRouteImport } from './routes/seguranca'
+import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DoarRoute = DoarRouteImport.update({
@@ -35,47 +48,96 @@ const ReceberRoute = ReceberRouteImport.update({
   path: '/receber',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SegurancaRoute = SegurancaRouteImport.update({
   id: '/seguranca',
   path: '/seguranca',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/doar': typeof DoarRoute
   '/instituicoes': typeof InstituicoesRoute
   '/receber': typeof ReceberRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/seguranca': typeof SegurancaRoute
+  '/painel': typeof AuthenticatedPainelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/doar': typeof DoarRoute
   '/instituicoes': typeof InstituicoesRoute
   '/receber': typeof ReceberRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/seguranca': typeof SegurancaRoute
+  '/painel': typeof AuthenticatedPainelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/doar': typeof DoarRoute
   '/instituicoes': typeof InstituicoesRoute
   '/receber': typeof ReceberRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/seguranca': typeof SegurancaRoute
+  '/_authenticated/painel': typeof AuthenticatedPainelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/doar' | '/instituicoes' | '/receber' | '/seguranca'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/doar'
+    | '/instituicoes'
+    | '/receber'
+    | '/reset-password'
+    | '/seguranca'
+    | '/painel'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/doar' | '/instituicoes' | '/receber' | '/seguranca'
-  id: '__root__' | '/' | '/doar' | '/instituicoes' | '/receber' | '/seguranca'
+  to:
+    | '/'
+    | '/auth'
+    | '/doar'
+    | '/instituicoes'
+    | '/receber'
+    | '/reset-password'
+    | '/seguranca'
+    | '/painel'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/doar'
+    | '/instituicoes'
+    | '/receber'
+    | '/reset-password'
+    | '/seguranca'
+    | '/_authenticated/painel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   DoarRoute: typeof DoarRoute
   InstituicoesRoute: typeof InstituicoesRoute
   ReceberRoute: typeof ReceberRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SegurancaRoute: typeof SegurancaRoute
 }
 
@@ -86,6 +148,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doar': {
@@ -109,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReceberRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/seguranca': {
       id: '/seguranca'
       path: '/seguranca'
@@ -116,14 +199,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SegurancaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/painel': {
+      id: '/_authenticated/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof AuthenticatedPainelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   DoarRoute: DoarRoute,
   InstituicoesRoute: InstituicoesRoute,
   ReceberRoute: ReceberRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SegurancaRoute: SegurancaRoute,
 }
 export const routeTree = rootRouteImport

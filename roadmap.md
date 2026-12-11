@@ -6,3 +6,6 @@
 - [x] Bairros e instituições do Distrito Federal (instituição como ponte entre doador e pessoa cadastrada)
 - [x] Historinha na tela inicial: origem no trabalho voluntário de domingo + caminho da doação (nada vira bazar de venda)
 - [ ] Próximas partes: definidas pela Andrea (ex.: painel de necessidades, voluntários, impacto, salvar dados)
+
+- [ ] Ativar Lovable Cloud, acesso das instituições e salvar campanhas após recarregar
+- [ ] Guardar nome, telefone, bairro e responsável da instituição

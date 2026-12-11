@@ -132,6 +132,8 @@ export function pendenciasPedido(p: PedidoAjuda): string[] {
 export type Campanha = {
   id: string;
   instituicaoId: string;
+  instituicaoNome?: string;
+  bairro?: string;
   titulo: string;
   categoria: Categoria;
   descricao: string;
@@ -147,7 +149,7 @@ export const CAMPANHAS_INICIAIS: Campanha[] = [
 /** Campanhas de instituições do bairro escolhido aparecem primeiro. */
 export function campanhasProximas(bairro: string | null, campanhas: Campanha[], lista: Instituicao[] = INSTITUICOES) {
   if (!bairro) return campanhas;
-  const doBairro = (c: Campanha) => Number(lista.find((i) => i.id === c.instituicaoId)?.bairro === bairro);
+  const doBairro = (c: Campanha) => Number((c.bairro ?? lista.find((i) => i.id === c.instituicaoId)?.bairro) === bairro);
   return [...campanhas].sort((a, b) => doBairro(b) - doBairro(a));
 }
 

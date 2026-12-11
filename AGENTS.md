@@ -32,4 +32,8 @@ use the editor.
 ## Project rules
 
 - Donation/need matching and priority ordering live in `src/lib/rede-solidaria.ts` (pure functions, tested next to it); UI components only call them — keeps the business rules testable without rendering.
-- The first version stores data in page state only (no backend yet). People who need help register themselves but their data goes only to the partner institution they choose (with explicit consent) and is never shown to donors — the institution bridges donation and delivery to protect family privacy.
+- Institutional profiles and campaigns persist in Lovable Cloud; other forms remain page-state prototypes — keeps persistence scoped to the requested rollout.
+- Public campaign reads use a publishable server client, while profile access and campaign writes use the signed-in browser client with owner-scoped RLS — prevents cross-institution writes and private profile exposure.
+- Institutional accounts register their own identity and cannot claim existing example institutions — avoids impersonation through a public institution picker.
+- Use one root auth subscriber and the managed authenticated layout for the institutional panel — keeps session affordances and protected navigation synchronized.
+- Families’ personal information must never be shown to donors and may only go to their chosen institution with explicit consent — protects family privacy.

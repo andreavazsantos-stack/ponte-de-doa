@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { campanhasQuery } from "@/lib/instituicoes-queries";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Clock, MapPin } from "lucide-react";
 
@@ -9,6 +11,7 @@ import { BAIRROS, CATEGORIAS, instituicoesProximas, pontosProximos } from "@/lib
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/instituicoes")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(campanhasQuery),
   head: () => ({
     meta: [
       { title: "Instituição mais próxima — Rede Solidária Inteligente" },
@@ -37,7 +40,7 @@ function InstituicoesPage() {
 
         <div className="mt-8 flex flex-wrap gap-2" role="radiogroup" aria-label="Seu bairro">
           {BAIRROS.map((b) => (
-            <button
+            <Button
               key={b}
               type="button"
               role="radio"
@@ -49,7 +52,7 @@ function InstituicoesPage() {
               )}
             >
               {b}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -79,7 +82,8 @@ function InstituicoesPage() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {p.recebe.map((r) => {
-                    const c = CATEGORIAS.find((x) => x.id === r)!;
+                    const c = CATEGORIAS.find((x) => x.id === r);
+                    if (!c) return null;
                     return (
                       <span key={r} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium">
                         {c.emoji} {c.label}
@@ -103,7 +107,7 @@ function InstituicoesPage() {
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">Campanhas</p>
           <h2 className="mt-2 font-display text-3xl font-bold">Campanhas das instituições</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            A instituição mais próxima cadastrada no portal faz a ponte: abre uma campanha, recebe as doações e entrega às
+            A instituição mais próxima cadastrada no portal faz a ponte: publica campanhas, recebe as doações e entrega às
             famílias cadastradas nela.
           </p>
           <div className="mt-8"><Campanhas bairro={bairro} /></div>

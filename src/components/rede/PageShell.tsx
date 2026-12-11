@@ -1,3 +1,4 @@
+import { InstitutionAccess } from "./InstitutionAccess";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Heart } from "lucide-react";
 import type { ReactNode } from "react";
@@ -7,13 +8,13 @@ export function PageShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="border-b border-border/60 bg-background">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
+          <Link to="/" className="flex items-center gap-2 font-display text-sm font-bold sm:text-lg">
             <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">
               <Heart className="size-4 fill-current" />
             </span>
             Rede Solidária
           </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
+          <nav className="hidden items-center gap-4 text-sm font-medium text-muted-foreground md:flex">
             <Link to="/doar" className="hover:text-foreground" activeProps={{ className: "text-foreground" }}>
               Quero doar
             </Link>
@@ -24,6 +25,7 @@ export function PageShell({ children }: { children: ReactNode }) {
               Instituição mais próxima
             </Link>
           </nav>
+          <InstitutionAccess />
         </div>
       </header>
       <main className="flex-1">{children}</main>
