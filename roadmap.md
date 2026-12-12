@@ -7,5 +7,7 @@
 - [x] Historinha na tela inicial: origem no trabalho voluntário de domingo + caminho da doação (nada vira bazar de venda)
 - [ ] Próximas partes: definidas pela Andrea (ex.: painel de necessidades, voluntários, impacto, salvar dados)
 
-- [ ] Ativar Lovable Cloud, acesso das instituições e salvar campanhas após recarregar
-- [ ] Guardar nome, telefone, bairro e responsável da instituição
+- [x] Ativar Lovable Cloud, acesso das instituições e salvar campanhas após recarregar
+- [x] Guardar nome, telefone, bairro e responsável da instituição
+
+- [ ] Alterar o nome “ponte de doa” — aguardando Andrea informar o novo nome
